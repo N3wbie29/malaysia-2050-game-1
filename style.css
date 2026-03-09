@@ -1,0 +1,305 @@
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #0d1b2a;
+  color: white;
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+  z-index: 1000;
+  width: 90%;
+  max-width: 400px;
+}
+
+#endScreen {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+#endBox {
+  background: #1a2a3a;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 16px;
+  padding: 40px 60px;
+  text-align: center;
+}
+
+#endTitle {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#endBox button {
+  background: #28a745;
+  font-size: 16px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.count-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 240px;
+  line-height: 1.6;
+}
+
+.count-content{
+  text-align: left;
+  font-size: 13px;
+  flex-shrink: 0;
+  gap: 8px;
+  margin: 5px auto;
+}
+
+.stats-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 240px;
+}
+
+h1 {
+  font-size: 13px;
+  margin: 0 0 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  margin: 5px auto;
+  gap: 8px;
+}
+
+.stat-label {
+  width: 110px;
+  text-align: right;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.bar-bg {
+  flex: 1;
+  height: 14px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2ecc71;
+  border-radius: 8px;
+  width: 50%;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.pop-fill{
+  width: 0%;
+}
+
+.stat-num {
+  width: 28px;
+  text-align: left;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+
+.month-fill {
+  background: #3498db !important;
+  width: 8%;
+}
+
+.btn-panel {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  text-align: center;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+
+button {
+  padding: 5px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 100;
+  background: #1a73e8;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  border: none;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#rcBtn {
+  display: none; /* Add this so it doesn't take up space */
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  pointer-events: none; /* Prevents clicking while invisible */
+}
+
+#rcBtn.show {
+  display: inline-block; /* Add this to make it appear */
+  opacity: 1;
+    pointer-events: auto; /* Re-enables clicking */
+  }
+  
+.stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: rgba(0,0,0,0.6);
+  padding: 10px;
+  margin: 10px auto;
+  width: 90%;
+  border-radius: 8px;
+}
+
+button:hover:not(:disabled) {
+  background: #ff6b6b;
+  transform: scale(1.05);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#message {
+  font-size: 13px;
+  margin: 6px 0 2px;
+  min-height: 18px;
+  color: #aad4f5;
+}
+
+#turnInfo {
+  font-size: 13px;
+  margin: 2px 0 0;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Badges: Using smaller font and dynamic positioning */
+.badge {
+  position: absolute;
+  background: #ff6b6b;
+  color: white;
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+#badge-rc   { bottom: 280px; left: 70px; }
+#badge-cpy  { bottom: 310px; right: 60px; }
+#badge-hpt  { bottom: 250px; left: 530px; }
+#badge-flat { bottom: 310px; right: 330px; }
+#badge-tree { bottom: 320px; left: 460px; }
+
+/* Container for all game assets to keep them relative to the screen */
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 80vh; /* Keeps space for UI at the bottom */
+}
+
+/* Responsive Building Base Classes */
+img {
+  pointer-events: none;
+  position: absolute;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+#rc { width: 20%; bottom: 0%; left: 5%; } /*research center*/
+#cpy { width: 18%; bottom: 0%; right: 2%; } /*company*/
+#hpt { width: 23%; bottom: 0%; left: 40%; } /*hospital*/
+
+.small { width: 7%;}/*small flat*/
+.big { width: 10%;}/*big flat*/
+
+.right-small { right: 30%;bottom: 0%;}/*small flat position*/
+.left-big { left: 26%; bottom:0%}/*big left flat position*/
+.right-big { right: 20%; bottom:0%} /*big right flat position*/
+
+.tree {
+  position: absolute;
+}
+
+.small-tree { width: 9%; bottom: 0%; left: 35%;}/*small tree*/
+.medium-tree { width: 12%; bottom: 0%; left: 17.75%;}/*medium tree*/
+.big-tree { width: 15%; bottom: 0%; right: 22%;}/*big tree*/
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  h1 { font-size: 1.2rem; }
+
+  /* Make buildings slightly bigger on mobile so they are clickable/visible */
+  #rc, #cpy, #hpt, .flat, .tree {
+    width: 40% !important;
+  }
+
+  /* Stack stats vertically if the screen is very narrow */
+  .stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Hide some decorative trees/flats on mobile to avoid clutter */
+  .small-tree, .right-big {
+    display: none !important;
+  }
+}
